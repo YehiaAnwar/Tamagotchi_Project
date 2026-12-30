@@ -22,7 +22,7 @@ int timesetButtonState = LOW;
 
 int stopwatchHR = 0;
 int stopwatchMIN = 0;
-int stopwatchSEC = 10;
+int stopwatchSEC = 0;
 
 bool stopwatchStart = false;
 bool stopwatchComplete = false;
