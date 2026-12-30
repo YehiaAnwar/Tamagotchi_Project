@@ -13,8 +13,6 @@
 #define START_BUTTON 42
 #define TIMESET_BUTTON 41
 
-#define LED_PIN 4
-
 
 
 int startButtonState = LOW;
@@ -46,15 +44,13 @@ void setup() {
     screen.init(240, 240);
     screen.setRotation(2);
     screen.fillScreen(ST77XX_WHITE);
-    screen.drawRGBBitmap(0, 0, image_data, 240, 240);
+    screen.drawRGBBitmap(0, 0, timer_image_data, 240, 240);
     screen.setTextSize(3);
     screen.setTextColor(ST77XX_BLACK, ST77XX_WHITE);
     screen.getTextBounds("00:00:00", 0, 0, &x1, &y1, &w, &h);
     screen.setCursor(120 - (w/2), 60 - (h/2));
     screen.print("00:00:00");
 
-
-    pinMode(LED_PIN, OUTPUT);
     pinMode(START_BUTTON, INPUT);
 }
 
@@ -71,22 +67,19 @@ void loop() {
     uint16_t w, h;
 
     if (startButtonState == HIGH && lastStartButtonState == LOW) {
-        digitalWrite(LED_PIN, HIGH);
         screen.fillScreen(ST77XX_WHITE);
-        screen.drawRGBBitmap(0, 0, image_data, 240, 240);
+        screen.drawRGBBitmap(0, 0, timer_image_data, 240, 240);
 
         stopwatchStart = true;
 
-        digitalWrite(LED_PIN, LOW);
 
         lastStartButtonState = HIGH;
 
     } else if (startButtonState == HIGH && lastStartButtonState == HIGH) {
-        digitalWrite(LED_PIN, HIGH);
         stopwatchStart = false;
         stopwatchComplete = false;
         screen.fillScreen(ST77XX_WHITE);
-        screen.drawRGBBitmap(0, 0, image_data, 240, 240);
+        screen.drawRGBBitmap(0, 0, timer_image_data, 240, 240);
         screen.getTextBounds(clockBuffer, 0, 0, &x1, &y1, &w, &h);
         screen.setCursor(120 - (w/2), 60 - (h/2));
         screen.print("00:00:00");
@@ -112,7 +105,7 @@ void loop() {
         screen.setCursor(120 - (w/2), 60 - (h/2));
         screen.print(clockBuffer);
 
-        delay(50);
+        delay(200);
     }
 
     if (stopwatchStart && millis() - lastMillis >= 1000) {
@@ -125,9 +118,9 @@ void loop() {
 
         if (stopwatchSEC == 0 && stopwatchMIN == 0 && stopwatchHR == 0){
             screen.fillScreen(ST77XX_WHITE);
-            screen.drawRGBBitmap(0, 0, image_data, 240, 240);
             screen.getTextBounds("Time is up!", 0, 0, &x1, &y1, &w, &h);
             screen.setCursor(120 - (w/2), 60 - (h/2));
+            screen.drawRGBBitmap(0, 0, completed_timer_image_data, 240, 240);
             screen.print("Time is up!");
             stopwatchComplete = true;
             stopwatchStart = false;
